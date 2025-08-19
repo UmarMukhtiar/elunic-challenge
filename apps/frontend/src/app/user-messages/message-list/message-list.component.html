@@ -1,0 +1,65 @@
+<p-toast></p-toast>
+
+<p-card styleClass="message-list-card">
+  <ng-template pTemplate="header">
+    <div class="card-header">
+      <i class="pi pi-inbox header-icon"></i>
+      <h2>User Messages</h2>
+    </div>
+  </ng-template>
+  
+  <p-table 
+    [value]="messages" 
+    [rows]="rows" 
+    [showCurrentPageReport]="true"
+    [rowsPerPageOptions]="[3, 5, 10]"
+    [loading]="loading"
+    [paginator]="true" 
+    [lazy]="true"
+    [totalRecords]="totalMessages"
+    [first]="first"
+    (onPage)="onPageChange($event)"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+    styleClass="message-table"
+    [tableStyle]="{'min-width': '100%'}"
+    [rowHover]="true"
+    emptyMessage="No messages found">
+    
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Message</th>
+        <th>Date</th>
+      </tr>
+    </ng-template>
+    
+    <ng-template pTemplate="body" let-message>
+      <tr>
+        <td>
+          <span class="user-name">{{ message.name }}</span>
+        </td>
+        <td>
+          <a href="mailto:{{ message.email }}" class="user-email">
+            {{ message.email }}
+          </a>
+        </td>
+        <td>
+          <div class="message-content">{{ message.message }}</div>
+        </td>
+        <td>
+          <p-tag 
+            [value]="formatDate(message.createdAt)" 
+            [rounded]="true" 
+            severity="info"
+            styleClass="date-tag">
+          </p-tag>
+        </td>
+      </tr>
+    </ng-template>
+    
+    <ng-template pTemplate="paginatorleft">
+      <span class="total-messages">Total: {{ totalMessages }} messages</span>
+    </ng-template>
+  </p-table>
+</p-card>

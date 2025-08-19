@@ -1,0 +1,117 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import "primeicons/primeicons.css";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary-color: #3f51b5;
+  --secondary-color: #303f9f;
+  --text-color: #333;
+  --text-light: #666;
+  --error-color: #f44336;
+  --border-color: #ced4da;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f5f7fa;
+  color: var(--text-color);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Improve PrimeNG components styling */
+.p-card {
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  
+  .p-card-body {
+    padding: 1.5rem;
+  }
+}
+
+.p-toast {
+  opacity: 1 !important;
+  z-index: 9999 !important;
+  
+  .p-toast-message {
+    border-radius: var(--border-radius);
+    margin: 0 0 1rem 0;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    border-width: 0;
+    overflow: hidden;
+    padding: 0;
+    
+    .p-toast-message-content {
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      
+      .p-toast-message-icon {
+        font-size: 1.5rem;
+        margin-right: 0.75rem;
+      }
+      
+      .p-toast-message-text {
+        flex: 1;
+        
+        .p-toast-summary {
+          font-weight: 600;
+          font-size: 1rem;
+          margin-bottom: 0.25rem;
+        }
+        
+        .p-toast-detail {
+          font-size: 0.9rem;
+        }
+      }
+      
+      .p-toast-icon-close {
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 50%;
+        transition: background-color 0.2s;
+        
+        &:hover {
+          background-color: rgba(0, 0, 0, 0.1);
+        }
+      }
+    }
+    
+    &.p-toast-message-success {
+      background-color: #e8f5e9;
+      border-left: 4px solid #4caf50;
+      
+      .p-toast-message-icon,
+      .p-toast-summary {
+        color: #2e7d32;
+      }
+    }
+    
+    &.p-toast-message-error {
+      background-color: #ffebee;
+      border-left: 4px solid #f44336;
+      
+      .p-toast-message-icon,
+      .p-toast-summary {
+        color: #c62828;
+      }
+    }
+  }
+}
+
+.p-button {
+  font-weight: 600;
+}

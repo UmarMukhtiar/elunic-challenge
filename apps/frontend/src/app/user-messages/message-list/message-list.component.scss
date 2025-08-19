@@ -1,0 +1,103 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.message-list-card {
+  margin-top: 2.5rem;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 0;
+  background-color: #7986cb; /* Lighter indigo for contrast with the form */
+  color: white;
+  border-radius: 8px 8px 0 0;
+  
+  h2 {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 500;
+  }
+  
+  .header-icon {
+    font-size: 1.8rem;
+    margin-right: 0.75rem;
+  }
+}
+
+.message-table {
+  .p-datatable-thead > tr > th {
+    background-color: #f5f7fa;
+    color: #333;
+    font-weight: 600;
+    padding: 1rem;
+    border-width: 0 0 1px 0;
+    border-color: #e0e0e0;
+  }
+  
+  .p-datatable-tbody > tr > td {
+    padding: 1rem;
+    border-width: 0 0 1px 0;
+    border-color: #f0f0f0;
+    vertical-align: top;
+    
+    .user-name {
+      font-weight: 600;
+      color: #333;
+    }
+    
+    .user-email {
+      text-decoration: none;
+      color: #3f51b5;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+    
+    .message-content {
+      max-width: 350px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .date-tag {
+      font-size: 0.8rem;
+    }
+  }
+  
+  .p-datatable-tbody > tr:hover {
+    background-color: #f8f9fa;
+  }
+  
+  .p-paginator {
+    padding: 1rem;
+    background-color: #f5f7fa;
+    border-radius: 0 0 8px 8px;
+    
+    .p-paginator-current {
+      margin-left: 1.5rem;
+    }
+    
+    .total-messages {
+      font-size: 0.9rem;
+      color: #666;
+      padding-left: 0.5rem;
+    }
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .message-table {
+    .p-datatable-tbody > tr > td {
+      .message-content {
+        max-width: 150px;
+      }
+    }
+  }
+}
